@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Network Tool</title>
+<style>
+body {
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+  text-align: center;
+  padding-top: 50px;
+}
+input, button {
+  padding: 10px;
+  font-size: 16px;
+  margin: 10px;
+}
+#console {
+  margin-top: 20px;
+  text-align: left;
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid #00ff00;
+  padding: 10px;
+  height: 200px;
+  overflow-y: auto;
+}
+</style>
+</head>
+<body>
+
+<h2>Network Simulation Tool</h2>
+<p style="color: gray;">(only use for educational purposes)</p>
+
+<input type="text" id="number" placeholder="Enter Number">
+<br>
+<button onclick="startProcess()">Start</button>
+
+<div id="console"></div>
+
+<script>
+function typeLine(text, delay) {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const consoleDiv = document.getElementById("console");
+      consoleDiv.innerHTML += text + "<br>";
+      consoleDiv.scrollTop = consoleDiv.scrollHeight;
+      resolve();
+    }, delay);
+  });
+}
+
+async function startProcess() {
+  const num = document.getElementById("number").value;
+  const consoleDiv = document.getElementById("console");
+  consoleDiv.innerHTML = "";
+
+  if (!num) {
+    alert("Enter number first!");
+    return;
+  }
+
+  await typeLine("Initializing connection...", 500);
+  await typeLine("Connecting to network...", 1000);
+  await typeLine("Fetching IP details...", 1500);
+  await typeLine("Current IP: 192.168.0.1", 2000);
+  await typeLine("Encrypting session...", 2500);
+  await typeLine("Routing traffic...", 3000);
+  await typeLine("Assigning new IP...", 3500);
+  await typeLine("New IP: 103.25.XX.XX", 4000);
+  await typeLine("Finalizing process...", 4500);
+  await typeLine("✔ Process Completed (Simulation)", 5000);
+}
+</script>
+
+</body>
+  </html>
